@@ -355,6 +355,7 @@ let onReady = function () {
             choixBtns.forEach(b => b.classList.remove('active'))
             // Met active sur celui cliqué
             btn.classList.add('active')
+            document.getElementById('prestation').value = btn.textContent.trim()
         })
     })
 
@@ -403,6 +404,13 @@ let onReady = function () {
     })
 
     const form = document.querySelector('.reservation__form')
+    const champTel = document.getElementById('telephone')
+    const iti = window.intlTelInput(champTel, {
+        initialCountry: 'sn',                        // Sénégal par défaut
+        preferredCountries: ['sn', 'fr', 'ma', 'ci'], // pays en haut de la liste
+        separateDialCode: true,                      // affiche +221 à côté du drapeau
+        utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.7/build/js/utils.js'
+    })
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault()
@@ -416,6 +424,12 @@ let onReady = function () {
             alert('Veuillez remplir tous les champs !')
             return
         }
+
+        if (!iti.isValidNumber()) {
+            alert('Numéro de téléphone invalide.')
+            return
+        }
+        document.getElementById('telephone_complet').value = iti.getNumber()
 
         const reponse = await fetch(form.action, {
             method: 'POST',
@@ -437,6 +451,7 @@ let onReady = function () {
             popupMessage.textContent = 'Réservation confirmée ! Nous vous contacterons bientôt.'
             popup.classList.add('visible')
             form.reset()
+            choixBtns.forEach((b, i) => b.classList.toggle('active', i === 0))
         } else {
             popupMessage.textContent = 'Une erreur est survenue. Veuillez réessayer !'
             popup.classList.add('visible')

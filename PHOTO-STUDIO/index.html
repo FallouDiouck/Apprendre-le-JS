@@ -7,13 +7,16 @@
     <title>FOCUS EVENTS PHOTOGRAPHE</title>
     <link rel="stylesheet" href="CSS/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="IMAGE/logo.jpeg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.7/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.7/build/js/intlTelInput.min.js" defer></script>
+    <script src="JS/app.js" type="module" defer></script>
 </head>
-<script src="JS/app.js" type="module" defer></script>
 
 <body>
     <nav>
         <div class="nav__logo">
-            <span id="focus">focus</span>
+            <span class="focus">focus</span>
             <span>events</span>
         </div>
         <button class="nav__burger" id="burger">
@@ -22,6 +25,7 @@
         <div class="nav__links" id="navLinks">
             <a href="#accueil">ACCUEIL</a>
             <a href="#apropos">A PROPOS</a>
+            <a href="#realisations">RÉALISATIONS</a>
             <a href="#reservation">RESERVATION</a>
         </div>
     </nav>
@@ -30,12 +34,12 @@
         <section id="accueil">
             <div class="hero">
                 <div class="hero__slider">
-                    <img src="IMAGE/8.jpeg" class="hero__image active" alt="">
-                    <img src="IMAGE/2.jpeg" class="hero__image" alt="">
-                    <img src="IMAGE/7.jpeg" class="hero__image" alt="">
-                    <img src="IMAGE/9.jpeg" class="hero__image" alt="">
-                    <img src="IMAGE/4.jpeg" class="hero__image" alt="">
-                    <img src="IMAGE/6.jpeg" class="hero__image" alt="">
+                    <img src="IMAGE/h2.jpeg" class="hero__image active" alt="Photo Focus Events">
+                    <img src="IMAGE/m4.jpeg" class="hero__image" alt="Photo Focus Events">
+                    <img src="IMAGE/d4.jpeg" class="hero__image" alt="Photo Focus Events">
+                    <img src="IMAGE/e5.jpeg" class="hero__image" alt="Photo Focus Events">
+                    <img src="IMAGE/h5.jpeg" class="hero__image" alt="Photo Focus Events">
+                    <img src="IMAGE/m5.jpeg" class="hero__image" alt="Photo Focus Events">
                 </div>
             </div>
 
@@ -50,7 +54,7 @@
                     <a href="#reservation" class="btn btn__reserver">
                         <i class="fa-regular fa-calendar"></i> Réserver
                     </a>
-                    <a href="#apropos__realisations" class="btn btn__realis">
+                    <a href="#realisations" class="btn btn__realis">
                         <i class="fa-regular fa-images"></i> Réalisations
                     </a>
                 </div>
@@ -70,10 +74,10 @@
 
             <div class="apropos__services">
                 <div class="st_studio">
-                    <i class="fa-solid fa-camera"></i>
-                    <h3>Studio</h3>
-                    <p>Séances photo professionnelles dans notre studio équipé, avec éclairage et décors adaptés à vos
-                        besoins.</p>
+                    <i class="fa-solid fa-hand-sparkles"></i>
+                    <h3>Henné Time</h3>
+                    <p>Capturez vos soirées henné : l’ambiance, le détail des motifs et les portraits, dans un cadre
+                        soigné.</p>
                 </div>
                 <div class="st_domicile">
                     <i class="fa-solid fa-house"></i>
@@ -94,22 +98,34 @@
                 </div>
             </div>
             <div class="tarifs"></div>
-            <div class="apropos__realisations" id="apropos__realisations">
+        </section>
+        <section id="realisations">
+            <div class="apropos__realisations">
                 <h2 class="section__titre">Nos Réalisations</h2>
                 <div id="carouselRealisations">
-                    <div class="item"><img src="IMAGE/1.jpeg" alt=""></div>
-                    <div class="item"><img src="IMAGE/2.jpeg" alt="Réalisation 3"></div>
-                    <div class="item"><img src="IMAGE/13.jpeg" alt="Réalisation 2"></div>
-                    <div class="item"><img src="IMAGE/4.jpeg" alt="Réalisation 5"></div>
-                    <div class="item"><img src="IMAGE/5.jpeg" alt="Réalisation 4"></div>
-                    <div class="item"><img src="IMAGE/6.jpeg" alt="Réalisation 6"></div>
-                    <div class="item"><img src="IMAGE/7.jpeg" alt="Réalisation 7"></div>
-                    <div class="item"><img src="IMAGE/8.jpeg" alt="Réalisation 8"></div>
-                    <div class="item"><img src="IMAGE/9.jpeg" alt="Réalisation 9"></div>
-                    <div class="item"><img src="IMAGE/10.jpeg" alt="Réalisation 10"></div>
-                    <div class="item"><img src="IMAGE/11.jpeg" alt="Réalisation 11"></div>
-                    <div class="item"><img src="IMAGE/12.jpeg" alt="Réalisation 12"></div>
+                    <div class="item"><img src="IMAGE/h1.jpeg" alt="Henné" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/m1.jpeg" alt="Baptême et mariage" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/d1.jpeg" alt="Domicile et extérieur" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/e2.jpeg" alt="Événement" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/h3.jpeg" alt="Henné" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/m2.jpeg" alt="Baptême et mariage" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/d2.jpeg" alt="Domicile et extérieur" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/e3.jpeg" alt="Événement" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/h4.jpeg" alt="Henné" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/m3.jpeg" alt="Baptême et mariage" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/d3.jpeg" alt="Domicile et extérieur" loading="lazy"></div>
+                    <div class="item"><img src="IMAGE/e4.jpeg" alt="Événement" loading="lazy"></div>
                 </div>
+                <div class="voir-plus">
+                    <div class="voir-cats">
+                        <a href="galerie.html?cat=henne">Henné Time</a>
+                        <a href="galerie.html?cat=mariage">Baptême &amp; Mariage</a>
+                        <a href="galerie.html?cat=domicile">Domicile &amp; Extérieur</a>
+                        <a href="galerie.html?cat=evenements">Événements</a>
+                    </div>
+                    <a href="./galerie" class="btn__voir"><i class="fa-regular fa-images"></i> Voir toutes les
+                        photos</a>
+                </div>`
             </div>
         </section>
         <section id="reservation">
@@ -135,17 +151,16 @@
 
                 <div class="form__group">
                     <label for="telephone">Téléphone</label>
-                    <div class="input__icon">
-                        <i class="fa-solid fa-phone"></i>
-                        <input type="tel" id="telephone" name="telephone" placeholder="Votre numéro" required>
-                    </div>
+                    <input type="tel" id="telephone" name="telephone" required>
+                    <input type="hidden" name="telephone_complet" id="telephone_complet">
                 </div>
 
                 <div class="form__group">
                     <label>Type de prestation</label>
+                    <input type="hidden" name="prestation" id="prestation" value="Henné Time">
                     <div class="choix">
-                        <button type="button" class="choix__btn active" data-prestation="studio">
-                            <i class="fa-solid fa-camera"></i> Studio
+                        <button type="button" class="choix__btn active" data-prestation="henne">
+                            <i class="fa-solid fa-hand-sparkles"></i> Henné Time
                         </button>
                         <button type="button" class="choix__btn" data-prestation="domicile">
                             <i class="fa-solid fa-house"></i> Domicile
@@ -167,6 +182,11 @@
                     </div>
                 </div>
 
+                <div class="form__group">
+                    <label for="message">Message (facultatif)</label>
+                    <textarea id="message" name="message" rows="4"
+                        placeholder="Précisez le lieu, le nombre d’invités, vos attentes…"></textarea>
+                </div>
                 <button type="submit" class="btn__reserver">
                     <i class="fa-regular fa-calendar"></i> Confirmer la réservation
                 </button>
@@ -178,7 +198,7 @@
 
             <div class="footer__logo">
                 <div class="nav__logo">
-                    <span id="focus">focus</span>
+                    <span class="focus">focus</span>
                     <span>events</span>
                 </div>
                 <p>Nous capturons vos plus beaux moments avec passion et professionnalisme.</p>
@@ -188,6 +208,7 @@
                 <h2>Navigation</h2>
                 <a href="#accueil">Accueil</a>
                 <a href="#apropos">À Propos</a>
+                <a href="#realisations">Réalisations</a>
                 <a href="#reservation">Réservation</a>
             </div>
 
