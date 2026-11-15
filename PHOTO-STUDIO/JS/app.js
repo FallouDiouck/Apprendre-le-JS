@@ -43,14 +43,24 @@ class CarouselTouchPlugin {
      * @param {MouseEvent|TouchEvent} e 
      */
     drag(e) {
-        if (this.origin) {
-            let point = e.touches ? e.touches[0] : e
-            let translate = { x: point.screenX - this.origin.x, y: point.screenY - this.origin.y }
-            let baseTranslate = this.carousel.currentItem * (-100) / this.carousel.items.length
-            this.lastTranslate = translate
-            this.carousel.translate(baseTranslate + 100 * translate.x / this.width)
+    if (this.origin) {
+        let point = e.touches ? e.touches[0] : e
+        let translate = { x: point.screenX - this.origin.x, y: point.screenY - this.origin.y }
+
+        const c = this.carousel
+        if (!c.option.loop && !c.option.infinite) {
+            const debut = c.currentItem === 0
+            const fin = c.items[c.currentItem + c.slidesVisible] === undefined
+            if ((debut && translate.x > 0) || (fin && translate.x < 0)) {
+                translate.x = 0
+            }
         }
+
+        let baseTranslate = this.carousel.currentItem * (-100) / this.carousel.items.length
+        this.lastTranslate = translate
+        this.carousel.translate(baseTranslate + 100 * translate.x / this.width)
     }
+}
 
     /**
      * Fin du deplacement

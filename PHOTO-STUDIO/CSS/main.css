@@ -23,13 +23,9 @@ nav a {
     transition: all 0.3s;
 }
 
-nav a:hover {
-    color: #f4980e;
-}
-
 nav a.active {
     color: #f4980e;
-    border-bottom: 2px solid #c9a96e;
+    border-bottom: 2px solid #f4980e;
 }
 
 section {
@@ -108,6 +104,25 @@ nav {
     font-weight: 500;
     background-color: #f4980e;
     padding: auto;
+}
+
+.nav__links a{
+    position: relative;
+}
+
+.nav__links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #f4980e;
+    transition: width 0.3s;
+}
+
+.nav__links a:hover::after {
+    width: 100%;
 }
 
 .btn__float {
@@ -418,32 +433,60 @@ main {
 .carousel__prev {
     position: absolute;
     top: 50%;
-    margin-top: -20px;
-    background: #fff url(right.svg) center center no-repeat;
-    box-shadow: 0 15px 35px #3232321a, 0 5px 15px #0000001a;
-    background-size: 20px 20px;
-    width: 40px;
-    height: 40px;
+    margin-top: -22px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
+    border: 2px solid rgb(255, 255, 255);
+    background: rgba(0, 0, 0, 0.35);
     cursor: pointer;
-    transition: transform 0.3s, opacity 0.3s;
-    right: -10px;
+    z-index: 2;
+    right: 10px;
+    transition: border-color 0.25s, transform 0.25s, opacity 0.3s;
+}
+
+.carousel__prev {
+    right: auto;
+    left: 10px;
+}
+
+/* La flèche est dessinée en CSS : plus besoin de right.svg et left.svg */
+.carousel__next::after,
+.carousel__prev::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    transition: border-color 0.25s;
+}
+
+.carousel__next::after {
+    transform: translate(-65%, -50%) rotate(45deg);
+}
+
+.carousel__prev::after {
+    transform: translate(-35%, -50%) rotate(-135deg);
 }
 
 .carousel__next:hover,
 .carousel__prev:hover {
-    transform: scale(1.2)
+    border-color: #f4980e;
+    transform: scale(1.1);
 }
 
-.carousel__prev {
-    background-image: url(left.svg);
-    right: auto;
-    left: -10px;
+.carousel__next:hover::after,
+.carousel__prev:hover::after {
+    border-color: #f4980e;
 }
 
 .carousel__next--hidden,
 .carousel__prev--hidden {
     opacity: 0;
+    pointer-events: none;
 }
 
 .carousel__pagination {
