@@ -134,6 +134,7 @@
             <p class="reservation__desc">Contactez nous pour capturer vos plus beaux moments</p>
 
             <form class="reservation__form" action="https://formspree.io/f/mqpaqqdy" method="POST">
+                    <input type="hidden" name="subject" value="Nouvelle réservation : {{ prestation }} — {{ nom }}">
                 <div class="form__group">
                     <label for="nomcomplet">Nom Complet</label>
                     <div class="input__icon">
