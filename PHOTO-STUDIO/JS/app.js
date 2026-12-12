@@ -43,24 +43,24 @@ class CarouselTouchPlugin {
      * @param {MouseEvent|TouchEvent} e 
      */
     drag(e) {
-    if (this.origin) {
-        let point = e.touches ? e.touches[0] : e
-        let translate = { x: point.screenX - this.origin.x, y: point.screenY - this.origin.y }
+        if (this.origin) {
+            let point = e.touches ? e.touches[0] : e
+            let translate = { x: point.screenX - this.origin.x, y: point.screenY - this.origin.y }
 
-        const c = this.carousel
-        if (!c.option.loop && !c.option.infinite) {
-            const debut = c.currentItem === 0
-            const fin = c.items[c.currentItem + c.slidesVisible] === undefined
-            if ((debut && translate.x > 0) || (fin && translate.x < 0)) {
-                translate.x = 0
+            const c = this.carousel
+            if (!c.option.loop && !c.option.infinite) {
+                const debut = c.currentItem === 0
+                const fin = c.items[c.currentItem + c.slidesVisible] === undefined
+                if ((debut && translate.x > 0) || (fin && translate.x < 0)) {
+                    translate.x = 0
+                }
             }
-        }
 
-        let baseTranslate = this.carousel.currentItem * (-100) / this.carousel.items.length
-        this.lastTranslate = translate
-        this.carousel.translate(baseTranslate + 100 * translate.x / this.width)
+            let baseTranslate = this.carousel.currentItem * (-100) / this.carousel.items.length
+            this.lastTranslate = translate
+            this.carousel.translate(baseTranslate + 100 * translate.x / this.width)
+        }
     }
-}
 
     /**
      * Fin du deplacement
@@ -422,13 +422,24 @@ let onReady = function () {
         utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@21.0.7/build/js/utils.js'
     })
 
+    const popup = document.getElementById('popup')
+    const popupMessage = document.getElementById('popupMessage')
+    const popupClose = document.getElementById('popupClose')
+    const btnReserver = form.querySelector('.btn__reserver')
+
+    // Ferme le popup (déclaré une seule fois en dehors du submit)
+    popupClose.addEventListener('click', () => {
+        popup.classList.remove('visible')
+    })
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault()
 
-        const nom = document.getElementById('nomcomplet').value
-        const email = document.getElementById('email').value
-        const telephone = document.getElementById('telephone').value
+        const nom = document.getElementById('nomcomplet').value.trim()
+        const email = document.getElementById('email').value.trim()
+        const telephone = document.getElementById('telephone').value.trim()
         const date = document.getElementById('date').value
+        const prestation = document.getElementById('prestation').value
 
         if (!nom || !email || !telephone || !date) {
             alert('Veuillez remplir tous les champs !')
@@ -439,32 +450,39 @@ let onReady = function () {
             alert('Numéro de téléphone invalide.')
             return
         }
+
+        // 1. Met à jour le téléphone complet et le sujet dynamique avant FormData
         document.getElementById('telephone_complet').value = iti.getNumber()
+        const subjectInput = form.querySelector('input[name="subject"]')
+        if (subjectInput) {
+            subjectInput.value = `Nouvelle réservation : ${prestation} — ${nom}`
+        }
 
-        const reponse = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-        })
+        // 2. Bloque le bouton pendant l'envoi
+        btnReserver.disabled = true
 
-        const popup = document.getElementById('popup')
-        const popupMessage = document.getElementById('popupMessage')
-        const popupClose = document.getElementById('popupClose')
+        try {
+            const reponse = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            })
 
-        // Ferme le popup
-        popupClose.addEventListener('click', () => {
-            popup.classList.remove('visible')
-        })
-
-        // Dans le submit
-        if (reponse.ok) {
-            popupMessage.textContent = 'Réservation confirmée ! Nous vous contacterons bientôt.'
+            if (reponse.ok) {
+                popupMessage.textContent = 'Réservation confirmée ! Nous vous contacterons bientôt.'
+                popup.classList.add('visible')
+                form.reset()
+                choixBtns.forEach((b, i) => b.classList.toggle('active', i === 0))
+                document.getElementById('prestation').value = 'Henné Time'
+            } else {
+                popupMessage.textContent = 'Une erreur est survenue. Veuillez réessayer !'
+                popup.classList.add('visible')
+            }
+        } catch (err) {
+            popupMessage.textContent = 'Erreur de connexion. Vérifiez votre réseau.'
             popup.classList.add('visible')
-            form.reset()
-            choixBtns.forEach((b, i) => b.classList.toggle('active', i === 0))
-        } else {
-            popupMessage.textContent = 'Une erreur est survenue. Veuillez réessayer !'
-            popup.classList.add('visible')
+        } finally {
+            btnReserver.disabled = false
         }
     })
 

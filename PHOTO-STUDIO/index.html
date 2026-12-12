@@ -133,14 +133,18 @@
             <h2 class="section__titre">Réservez Votre Séance</h2>
             <p class="reservation__desc">Contactez nous pour capturer vos plus beaux moments</p>
 
-            <form class="reservation__form" action="https://api.web3forms.com/submit" method="POST">
+            <form class="reservation__form" id="reservationForm" action="https://api.web3forms.com/submit"
+                method="POST">
                 <input type="hidden" name="access_key" value="c7cd472e-6033-4f84-b5c7-895ab0322bf5">
-                <input type="hidden" name="subject" value="Nouvelle réservation : {{ prestation }} — {{ nom }}">
+                <input type="hidden" name="subject" id="emailSubject" value="">
+                <input type="hidden" name="from_name" value="Site Réservation">
+                <input type="checkbox" name="botcheck" style="display: none;">
+
                 <div class="form__group">
                     <label for="nomcomplet">Nom Complet</label>
                     <div class="input__icon">
                         <i class="fa-regular fa-user"></i>
-                        <input type="text" id="nomcomplet" name="nom" placeholder="Votre nom complet" required>
+                        <input type="text" id="nomcomplet" name="name" placeholder="Votre nom complet" required>
                     </div>
                 </div>
 
@@ -162,16 +166,16 @@
                     <label>Type de prestation</label>
                     <input type="hidden" name="prestation" id="prestation" value="Henné Time">
                     <div class="choix">
-                        <button type="button" class="choix__btn active" data-prestation="henne">
+                        <button type="button" class="choix__btn active" data-prestation="Henné Time">
                             <i class="fa-solid fa-hand-sparkles"></i> Henné Time
                         </button>
-                        <button type="button" class="choix__btn" data-prestation="domicile">
+                        <button type="button" class="choix__btn" data-prestation="Domicile">
                             <i class="fa-solid fa-house"></i> Domicile
                         </button>
-                        <button type="button" class="choix__btn" data-prestation="ceremonie">
+                        <button type="button" class="choix__btn" data-prestation="Cérémonie">
                             <i class="fa-solid fa-champagne-glasses"></i> Cérémonie
                         </button>
-                        <button type="button" class="choix__btn" data-prestation="evenement">
+                        <button type="button" class="choix__btn" data-prestation="Événement">
                             <i class="fa-solid fa-star"></i> Événement
                         </button>
                     </div>
@@ -190,9 +194,11 @@
                     <textarea id="message" name="message" rows="4"
                         placeholder="Précisez le lieu, le nombre d’invités, vos attentes…"></textarea>
                 </div>
-                <button type="submit" class="btn__reserver">
+
+                <button type="submit" class="btn__reserver" id="submitBtn">
                     <i class="fa-regular fa-calendar"></i> Confirmer la réservation
                 </button>
+                <p id="formResult" style="margin-top: 10px;"></p>
             </form>
         </section>
     </main>
